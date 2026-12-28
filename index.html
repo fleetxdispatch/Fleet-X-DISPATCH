@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fleet X Dispatch LLC | Smart Freight Dispatching. Zero Headaches.</title>
+  <meta name="description" content="Fleet X Dispatch LLC connects freight brokers with vetted carriers and helps owner-operators keep moving with a flat 5% dispatch fee. 24/7 dispatch, zero guesswork.">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="page page--home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shared icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.6 2.6L16.5 9"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+    <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v10H1z"/><path d="M15 9h3.6l3.4 4v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 18h8"/></symbol>
+    <symbol id="i-snowflake" viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-step-deck" viewBox="0 0 24 24"><path d="M2 9h5v4h15"/><path d="M4 13v3"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><rect x="11" y="8" width="8" height="5" rx="1"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.2 12 12.2l8.7-5"/><path d="M12 22.1V12.2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-upload-cloud" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m8 16 4-4 4 4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
+    <symbol id="i-steering" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.6"/><path d="M12 14.6V22"/><path d="M9.7 10.8 2.4 8.6"/><path d="m14.3 10.8 7.3-2.2"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+  </svg>
+
+  <!-- Sticky site header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Fleet X Dispatch LLC home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="presentation">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#38BDF8"/>
+                <stop offset=".55" stop-color="#0EA5E9"/>
+                <stop offset="1" stop-color="#0284C7"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#brandGrad)"/>
+            <path d="M9.5 25.5V14.5h7.6l2.6 3.4h10.8v7.6" fill="none" stroke="#081426" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14.2" cy="28" r="2.9" fill="#081426"/>
+            <circle cx="26" cy="28" r="2.9" fill="#081426"/>
+            <circle cx="14.2" cy="28" r="1" fill="#FBBF24"/>
+            <circle cx="26" cy="28" r="1" fill="#FBBF24"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Fleet X</span>
+          <span class="brand__tag">Dispatch LLC</span>
+        </span>
+      </a>
+
+      <nav class="role-switch" aria-label="Switch portal">
+        <span class="role-switch__label" aria-hidden="true">Switch:</span>
+        <div class="role-switch__track">
+          <a class="role-switch__option" href="broker.html">Broker</a>
+          <a class="role-switch__option" href="driver.html">Driver</a>
+        </div>
+      </nav>
+
+      <a class="header-phone" href="tel:+15712061248" aria-label="Call 24/7 dispatch at (571) 206-1248">
+        <span class="header-phone__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"></use></svg></span>
+        <span class="header-phone__text">
+          <span class="header-phone__eyebrow"><span class="pulse-dot"></span>24/7 Dispatch</span>
+          <span class="header-phone__number">(571) 206-1248</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="assets/143479-782374009_medium.mp4" type="video/mp4">
+      </video>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <p class="hero__kicker"><span class="live-dot"></span>24/7 Freight Dispatch <span class="hero__kicker-sep">·</span> Brokers &amp; Carriers</p>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__title-line">Smart Freight Dispatching.</span>
+          <span class="text-gradient-warm">Zero Headaches.</span>
+        </h1>
+
+        <p class="hero__prompt"><span class="hero__prompt-line" aria-hidden="true"></span>Who are you?<span class="hero__prompt-line" aria-hidden="true"></span></p>
+        <p class="hero__sub">Pick your lane to get started — book vetted capacity in minutes, or keep your wheels turning for a flat 5% fee.</p>
+
+        <div class="choice-grid">
+          <a class="choice-card choice-card--broker" href="broker.html" aria-label="I am a broker. Open the Broker Portal.">
+            <span class="choice-card__art" aria-hidden="true">
+              <svg viewBox="0 0 260 140" fill="none" role="presentation">
+                <path d="M6 122C60 110 70 52 132 70c53 15 64-36 124-48" stroke="currentColor" stroke-opacity=".28" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+                <circle cx="6" cy="122" r="6" fill="currentColor" fill-opacity=".28"/>
+                <circle cx="256" cy="22" r="6" fill="currentColor" fill-opacity=".28"/>
+              </svg>
+            </span>
+            <span class="choice-card__top">
+              <span class="choice-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-truck"></use></svg></span>
+              <span class="choice-card__badge">For Brokers</span>
+            </span>
+            <span class="choice-card__body">
+              <span class="choice-card__title">I&rsquo;m a Broker</span>
+              <span class="choice-card__tagline">Need reliable, vetted trucks? Browse available capacity &amp; book fast.</span>
+            </span>
+            <span class="choice-card__footer">
+              <span>Open Broker Portal</span>
+              <span class="choice-card__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
+            </span>
+          </a>
+
+          <a class="choice-card choice-card--driver" href="driver.html" aria-label="I am a driver or carrier. Open the Driver Portal.">
+            <span class="choice-card__art" aria-hidden="true">
+              <svg viewBox="0 0 260 140" fill="none" role="presentation">
+                <path d="M6 122C60 110 70 52 132 70c53 15 64-36 124-48" stroke="currentColor" stroke-opacity=".28" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+                <circle cx="6" cy="122" r="6" fill="currentColor" fill-opacity=".28"/>
+                <circle cx="256" cy="22" r="6" fill="currentColor" fill-opacity=".28"/>
+              </svg>
+            </span>
+            <span class="choice-card__top">
+              <span class="choice-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-steering"></use></svg></span>
+              <span class="choice-card__badge">For Drivers &amp; Carriers</span>
+            </span>
+            <span class="choice-card__body">
+              <span class="choice-card__title">I&rsquo;m a Driver / Carrier</span>
+              <span class="choice-card__tagline">Keep your wheels turning at top RPM. 5% flat fee, no forced dispatch.</span>
+            </span>
+            <span class="choice-card__footer">
+              <span>Open Driver Portal</span>
+              <span class="choice-card__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"></use></svg></span>
+            </span>
+          </a>
+        </div>
+
+        <ul class="hero__trust" aria-label="Why Fleet X Dispatch">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg>MC/DOT-vetted carriers</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-dollar"></use></svg>5% flat driver fee</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>5-minute callback</li>
+        </ul>
+      </div>
+
+      <button class="video-toggle" id="videoToggle" type="button" aria-label="Pause background video" aria-pressed="false">
+        <svg class="icon video-toggle__icon-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+        <svg class="icon video-toggle__icon-play" aria-hidden="true" hidden><use href="#i-play"></use></svg>
+        <span class="video-toggle__label">Pause video</span>
+      </button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--footer" href="index.html" aria-label="Fleet X Dispatch LLC home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="presentation">
+              <defs>
+                <linearGradient id="brandGradFooter" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#38BDF8"/>
+                  <stop offset=".55" stop-color="#0EA5E9"/>
+                  <stop offset="1" stop-color="#0284C7"/>
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="11" fill="url(#brandGradFooter)"/>
+              <path d="M9.5 25.5V14.5h7.6l2.6 3.4h10.8v7.6" fill="none" stroke="#081426" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="14.2" cy="28" r="2.9" fill="#081426"/>
+              <circle cx="26" cy="28" r="2.9" fill="#081426"/>
+              <circle cx="14.2" cy="28" r="1" fill="#FBBF24"/>
+              <circle cx="26" cy="28" r="1" fill="#FBBF24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Fleet X</span>
+            <span class="brand__tag">Dispatch LLC</span>
+          </span>
+        </a>
+        <p>Freight dispatch that keeps brokers covered and drivers moving.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <a href="broker.html">Broker Portal</a>
+        <a href="driver.html">Driver Portal</a>
+        <a href="driver.html#onboarding">Start Dispatching</a>
+      </nav>
+
+      <div class="site-footer__contact">
+        <a href="tel:+15712061248"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>(571) 206-1248</a>
+        <a href="mailto:fleetxdispatch6@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>fleetxdispatch6@gmail.com</a>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© <span data-year>2026</span> Fleet X Dispatch LLC. All rights reserved.</span>
+      <span>24/7 dispatch · Vetted carriers · 48 states</span>
+    </div>
+  </footer>
+</body>
+</html>

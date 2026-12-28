@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Broker Portal | Fleet X Dispatch LLC</title>
+  <meta name="description" content="Browse vetted trucks, request capacity, request carrier setup packets and send Rate Confirmations to Fleet X Dispatch LLC — 24/7 broker support.">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="page page--broker">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shared icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.6 2.6L16.5 9"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+    <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v10H1z"/><path d="M15 9h3.6l3.4 4v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 18h8"/></symbol>
+    <symbol id="i-snowflake" viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M12 2v20"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-step-deck" viewBox="0 0 24 24"><path d="M2 9h5v4h15"/><path d="M4 13v3"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><rect x="11" y="8" width="8" height="5" rx="1"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.2 12 12.2l8.7-5"/><path d="M12 22.1V12.2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-upload-cloud" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m8 16 4-4 4 4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
+    <symbol id="i-steering" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.6"/><path d="M12 14.6V22"/><path d="M9.7 10.8 2.4 8.6"/><path d="m14.3 10.8 7.3-2.2"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+  </svg>
+
+  <!-- Sticky site header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Fleet X Dispatch LLC home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="presentation">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#38BDF8"/>
+                <stop offset=".55" stop-color="#0EA5E9"/>
+                <stop offset="1" stop-color="#0284C7"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#brandGrad)"/>
+            <path d="M9.5 25.5V14.5h7.6l2.6 3.4h10.8v7.6" fill="none" stroke="#081426" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14.2" cy="28" r="2.9" fill="#081426"/>
+            <circle cx="26" cy="28" r="2.9" fill="#081426"/>
+            <circle cx="14.2" cy="28" r="1" fill="#FBBF24"/>
+            <circle cx="26" cy="28" r="1" fill="#FBBF24"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Fleet X</span>
+          <span class="brand__tag">Dispatch LLC</span>
+        </span>
+      </a>
+
+      <nav class="role-switch" aria-label="Switch portal">
+        <span class="role-switch__label" aria-hidden="true">Switch:</span>
+        <div class="role-switch__track">
+          <a class="role-switch__option is-active" href="broker.html" aria-current="page">Broker</a>
+          <a class="role-switch__option" href="driver.html">Driver</a>
+        </div>
+      </nav>
+
+      <a class="header-phone" href="tel:+15712061248" aria-label="Call 24/7 dispatch at (571) 206-1248">
+        <span class="header-phone__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"></use></svg></span>
+        <span class="header-phone__text">
+          <span class="header-phone__eyebrow"><span class="pulse-dot"></span>24/7 Dispatch</span>
+          <span class="header-phone__number">(571) 206-1248</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <!-- Broker hero + trust / direct contact bar + compliance strip -->
+    <section class="broker-hero" aria-labelledby="broker-title">
+      <div class="broker-hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="trust-bar">
+          <a class="trust-contact trust-contact--phone" href="tel:+15712061248" aria-label="Call the 24/7 dispatch line at (571) 206-1248">
+            <span class="trust-contact__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"></use></svg></span>
+            <span class="trust-contact__text">
+              <span class="trust-contact__label">24/7 Dispatch line</span>
+              <span class="trust-contact__value">(571) 206-1248</span>
+            </span>
+            <svg class="icon trust-contact__arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+
+          <a class="trust-contact" href="mailto:fleetxdispatch6@gmail.com">
+            <span class="trust-contact__icon trust-contact__icon--soft" aria-hidden="true"><svg class="icon"><use href="#i-mail"></use></svg></span>
+            <span class="trust-contact__text">
+              <span class="trust-contact__label">Dispatch email</span>
+              <span class="trust-contact__value">fleetxdispatch6@gmail.com</span>
+            </span>
+          </a>
+
+          <div class="trust-live">
+            <span class="trust-live__status"><span class="live-dot"></span>Dispatch desk online</span>
+            <span class="trust-live__meta">Real people, 24/7 · Avg. callback under 5 min</span>
+          </div>
+        </div>
+
+        <ul class="compliance-strip" aria-label="Carrier compliance standards">
+          <li class="compliance-item">
+            <span class="compliance-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"></use></svg></span>
+            <span class="compliance-item__text"><strong>MC/DOT vetting</strong><small>Active authority checked</small></span>
+            <span class="badge badge--green">Active</span>
+          </li>
+          <li class="compliance-item">
+            <span class="compliance-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-file-check"></use></svg></span>
+            <span class="compliance-item__text"><strong>Certificate of Insurance</strong><small>Auto &amp; cargo coverage valid</small></span>
+            <span class="badge badge--green">On file</span>
+          </li>
+          <li class="compliance-item">
+            <span class="compliance-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-file-text"></use></svg></span>
+            <span class="compliance-item__text"><strong>W-9 verification</strong><small>Tax details confirmed</small></span>
+            <span class="badge badge--green">Verified</span>
+          </li>
+        </ul>
+
+        <div class="broker-hero__intro">
+          <span class="eyebrow"><span class="eyebrow__dot eyebrow__dot--cyan"></span>Broker Portal</span>
+          <h1 id="broker-title">Vetted trucks. Straight answers. <span class="text-gradient-cyan">Zero guesswork.</span></h1>
+          <p class="lead">Browse available capacity, request the exact truck you need, or send your signed RateCon — all in one place. Real dispatchers answer 24/7, and every truck is vetted before it rolls.</p>
+          <div class="hero-actions hero-actions--center">
+            <a class="btn btn--amber btn--lg" href="#capacity"><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>View Available Trucks</a>
+            <a class="btn btn--ghost btn--lg" href="#ratecon"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>Send RateCon</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipment -->
+    <section class="section" id="equipment" aria-labelledby="equipment-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head__copy">
+            <span class="eyebrow"><span class="eyebrow__dot eyebrow__dot--cyan"></span>Equipment</span>
+            <h2 id="equipment-title">The right trailer. <span class="text-muted">Ready for your freight.</span></h2>
+          </div>
+          <p class="section-head__lead">Six core equipment types, vetted carriers, and dependable coverage across 48 states.</p>
+        </div>
+
+        <div class="equipment-grid">
+          <article class="equip-card" style="--equip:#38BDF8;--equip-rgb:56,189,248" data-reveal>
+            <div class="equip-card__top">
+              <span class="equip-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-truck"></use></svg></span>
+              <span class="equip-card__tag">General freight</span>
+            </div>
+            <h3>Dry Van</h3>
+            <p>53' vans · up to 45,000 lbs</p>
+          </article>
+
+          <article class="equip-card" style="--equip:#22D3EE;--equip-rgb:34,211,238;--reveal-delay:60ms" data-reveal>
+            <div class="equip-card__top">
+              <span class="equip-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-snowflake"></use></svg></span>
+              <span class="equip-card__tag">Temp-controlled</span>
+            </div>
+            <h3>Reefer</h3>
+            <p>53' reefers · continuous temp control</p>
+          </article>
+
+          <article class="equip-card" style="--equip:#FBBF24;--equip-rgb:251,191,36" data-reveal>
+            <div class="equip-card__top">
+              <span class="equip-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+              <span class="equip-card__tag">Open deck</span>
+            </div>
+            <h3>Flatbed</h3>
+            <p>48'–53' decks · tarps &amp; chains available</p>
+          </article>
+
+          <article class="equip-card" style="--equip:#FB923C;--equip-rgb:251,146,60" data-reveal>
+            <div class="equip-card__top">
+              <span class="equip-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-step-deck"></use></svg></span>
+              <span class="equip-card__tag">Tall freight</span>
+            </div>
+            <h3>Step Deck</h3>
+            <p>Step decks · extra height for machinery</p>
+          </article>
+
+          <article class="equip-card" style="--equip:#A78BFA;--equip-rgb:167,139,250" data-reveal>
+            <div class="equip-card__top">
+              <span class="equip-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-package"></use></svg></span>
+              <span class="equip-card__tag">Local &amp; regional</span>
+            </div>
+            <h3>Box Truck</h3>
+            <p>26' straight trucks · liftgate ready</p>
+          </article>
+
+          <article class="equip-card" style="--equip:#34D399;--equip-rgb:52,211,153" data-reveal>
+            <div class="equip-card__top">
+              <span class="equip-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-zap"></use></svg></span>
+              <span class="equip-card__tag">Expedited</span>
+            </div>
+            <h3>Hotshot</h3>
+            <p>Hotshot rigs · partials &amp; urgent loads</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live capacity board -->
+    <section class="section section--tinted" id="capacity" aria-labelledby="capacity-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head__copy">
+            <span class="eyebrow"><span class="eyebrow__dot eyebrow__dot--green"></span>Live Capacity Board</span>
+            <h2 id="capacity-title">Available trucks, <span class="text-gradient-cyan">ready to roll.</span></h2>
+          </div>
+          <p class="section-head__lead">Filter by equipment and location, then request the exact truck you need. We confirm availability before anyone commits.</p>
+        </div>
+
+        <div class="truck-board" data-reveal>
+          <div class="truck-board__toolbar">
+            <div class="filter-field">
+              <label for="equipmentFilter">Equipment type</label>
+              <div class="select-wrap">
+                <select id="equipmentFilter" name="equipmentFilter">
+                  <option value="all">All equipment</option>
+                  <option value="Dry Van">Dry Van</option>
+                  <option value="Reefer">Reefer</option>
+                  <option value="Flatbed">Flatbed</option>
+                  <option value="Step Deck">Step Deck</option>
+                  <option value="Box Truck">Box Truck</option>
+                  <option value="Hotshot">Hotshot</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-field">
+              <label for="regionFilter">State / Region</label>
+              <div class="select-wrap">
+                <select id="regionFilter" name="regionFilter">
+                  <option value="all">All states &amp; regions</option>
+                  <optgroup label="Regions">
+                    <option value="region:Midwest">Midwest</option>
+                    <option value="region:Northeast">Northeast</option>
+                    <option value="region:Southeast">Southeast</option>
+                    <option value="region:Southwest">Southwest</option>
+                    <option value="region:West">West</option>
+                  </optgroup>
+                  <optgroup label="States">
+                    <option value="state:AL">Alabama (AL)</option>
+                    <option value="state:AZ">Arizona (AZ)</option>
+                    <option value="state:CA">California (CA)</option>
+                    <option value="state:CO">Colorado (CO)</option>
+                    <option value="state:FL">Florida (FL)</option>
+                    <option value="state:GA">Georgia (GA)</option>
+                    <option value="state:IL">Illinois (IL)</option>
+                    <option value="state:MO">Missouri (MO)</option>
+                    <option value="state:NJ">New Jersey (NJ)</option>
+                    <option value="state:OH">Ohio (OH)</option>
+                    <option value="state:PA">Pennsylvania (PA)</option>
+                    <option value="state:TX">Texas (TX)</option>
+                    <option value="state:WA">Washington (WA)</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <div class="truck-board__meta">
+              <span class="results-count" id="truckCount" role="status" aria-live="polite">Showing 16 of 16 trucks</span>
+              <button class="btn btn--text" id="resetFilters" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>Clear filters</button>
+            </div>
+
+            <div class="board-status" aria-label="Board status">
+              <span class="pulse-dot"></span>
+              <span><strong>Board live</strong><small id="boardUpdated">Updated just now</small></span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="truck-table" id="truckTable">
+              <caption class="sr-only">Available trucks with equipment type, current location, date available, preferred lane and a request button</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Truck # / Equipment</th>
+                  <th scope="col">Current Location</th>
+                  <th scope="col">Date Available</th>
+                  <th scope="col">Preferred Destination / Lane</th>
+                  <th scope="col"><span class="sr-only">Request this truck</span></th>
+                </tr>
+              </thead>
+              <tbody id="truckTableBody">
+                <tr><td colspan="5" class="table-fallback">Enable JavaScript to view live capacity, or call dispatch at (571) 206-1248.</td></tr>
+              </tbody>
+            </table>
+
+            <div class="empty-state" id="truckEmpty" hidden>
+              <span class="empty-state__icon" aria-hidden="true"><svg class="icon"><use href="#i-truck"></use></svg></span>
+              <h3>No trucks match those filters right now.</h3>
+              <p>Try a different equipment type or region, or call dispatch — we'll help you source capacity for your lane.</p>
+              <div class="empty-state__actions">
+                <button class="btn btn--cyan btn--sm" id="resetFiltersEmpty" type="button">Clear filters</button>
+                <a class="btn btn--ghost btn--sm" href="tel:+15712061248"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>Call dispatch</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="truck-board__foot">
+            <p><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg>Every truck is MC/DOT-vetted, COI-verified and confirmed available before booking.</p>
+            <a class="text-link" href="tel:+15712061248">Need a specific lane? Call dispatch <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request-a-truck modal -->
+    <dialog class="modal" id="truckModal" aria-labelledby="truckModalTitle" aria-describedby="truckModalDesc">
+      <div class="modal__card">
+        <button class="modal__close" type="button" data-modal-close aria-label="Close truck request form">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+
+        <div class="modal__head">
+          <span class="modal__icon" aria-hidden="true"><svg class="icon"><use href="#i-truck"></use></svg></span>
+          <div>
+            <span class="eyebrow eyebrow--compact"><span class="eyebrow__dot eyebrow__dot--cyan"></span>Quick Truck Request</span>
+            <h2 id="truckModalTitle">Request Truck #FX-2048</h2>
+            <p id="truckModalDesc">Send your details and a dispatcher will call you back within 5 minutes.</p>
+          </div>
+        </div>
+
+        <div class="truck-ref" id="truckRefCard">
+          <div class="truck-ref__head">
+            <span class="truck-ref__label">Truck reference</span>
+            <span class="badge badge--cyan" id="modalTruckEquip">Dry Van</span>
+          </div>
+          <dl class="truck-ref__grid">
+            <div><dt>Truck #</dt><dd id="modalTruckId">#FX-2048</dd></div>
+            <div><dt>Current location</dt><dd id="modalTruckLocation">Chicago, IL</dd></div>
+            <div><dt>Available</dt><dd id="modalTruckAvailable">Today</dd></div>
+            <div><dt>Preferred lane</dt><dd id="modalTruckLane">Chicago, IL → Atlanta, GA</dd></div>
+          </dl>
+        </div>
+
+        <form class="form" id="truckRequestForm" novalidate>
+          <input type="hidden" name="truckNumber" id="truckNumberInput" value="">
+          <input type="hidden" name="truckLane" id="truckLaneInput" value="">
+          <div class="form__grid">
+            <div class="field">
+              <label for="truckContactName">Your name <span class="req" aria-hidden="true">*</span></label>
+              <input id="truckContactName" name="contactName" type="text" autocomplete="name" placeholder="Alex Morgan" required>
+            </div>
+            <div class="field">
+              <label for="truckCompany">Company</label>
+              <input id="truckCompany" name="company" type="text" autocomplete="organization" placeholder="Morgan Logistics">
+            </div>
+            <div class="field">
+              <label for="truckEmail">Work email <span class="req" aria-hidden="true">*</span></label>
+              <input id="truckEmail" name="email" type="email" autocomplete="email" placeholder="alex@company.com" required>
+            </div>
+            <div class="field">
+              <label for="truckPhone">Phone <span class="req" aria-hidden="true">*</span></label>
+              <input id="truckPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567" pattern="[0-9+\(\)\-.\s]{7,}" title="Enter a valid phone number (at least 7 digits)." required>
+            </div>
+            <div class="field field--full">
+              <label for="truckPickupDate">Preferred pickup date</label>
+              <input id="truckPickupDate" name="pickupDate" type="date">
+            </div>
+            <div class="field field--full">
+              <label for="truckMessage">Message to dispatch</label>
+              <textarea id="truckMessage" name="message" rows="3"></textarea>
+              <p class="field-hint">Truck number and lane are included automatically.</p>
+            </div>
+          </div>
+          <div class="modal__actions">
+            <button class="btn btn--ghost" type="button" data-modal-close>Cancel</button>
+            <button class="btn btn--amber" id="truckSubmitBtn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>Send Truck Request</button>
+          </div>
+        </form>
+
+        <div class="modal-success" id="truckRequestSuccess" hidden tabindex="-1">
+          <span class="modal-success__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+          <h3 id="truckSuccessTitle">Request sent — we'll call you within 5 minutes.</h3>
+          <p id="truckRequestSuccessText">Dispatch has your request and will confirm availability, rate and next steps by phone.</p>
+          <div class="modal-success__summary">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg><strong id="truckSuccessTruck">#FX-2048</strong> · <span id="truckSuccessEquip">Dry Van</span></span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg><span id="truckSuccessLane">Chicago, IL → Atlanta, GA</span></span>
+          </div>
+          <div class="modal-success__actions">
+            <a class="btn btn--amber" href="tel:+15712061248"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>Call dispatch now</a>
+            <button class="btn btn--ghost" type="button" data-modal-close>Done</button>
+          </div>
+        </div>
+
+        <div class="toast-region toast-region--modal" id="modalToastRegion" aria-live="polite" aria-atomic="false"></div>
+      </div>
+    </dialog>
+
+    <!-- Broker self-service tools: setup portal + RateCon uploader -->
+    <section class="section" id="broker-tools" aria-labelledby="tools-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head__copy">
+            <span class="eyebrow"><span class="eyebrow__dot eyebrow__dot--violet"></span>Broker Self-Service</span>
+            <h2 id="tools-title">Two less things <span class="text-gradient-cyan">on your desk.</span></h2>
+          </div>
+          <p class="section-head__lead">Request verified carrier setup documents securely, or send a signed Rate Confirmation straight to dispatch.</p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- Carrier packet / setup portal -->
+          <article class="tool-card setup-card" id="setup" aria-labelledby="setup-title" data-reveal>
+            <div class="tool-card__head">
+              <span class="tool-card__icon tool-card__icon--cyan" aria-hidden="true"><svg class="icon"><use href="#i-lock"></use></svg></span>
+              <span class="badge badge--green"><span class="live-dot"></span>Secure request</span>
+            </div>
+            <h3 id="setup-title">Carrier Packet &amp; Setup Portal</h3>
+            <p class="tool-card__lead">Everything your compliance team needs — MC Authority, W-9, COI and NOA — sent through a private, access-controlled link. Never a public download.</p>
+
+            <ul class="doc-list" aria-label="Documents included in the carrier packet">
+              <li class="doc-item">
+                <span class="doc-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-file-check"></use></svg></span>
+                <span class="doc-item__text"><strong>MC Authority</strong><small>Active operating authority</small></span>
+                <span class="doc-item__status">Included</span>
+              </li>
+              <li class="doc-item">
+                <span class="doc-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-file-text"></use></svg></span>
+                <span class="doc-item__text"><strong>W-9</strong><small>Current IRS tax form</small></span>
+                <span class="doc-item__status">Included</span>
+              </li>
+              <li class="doc-item">
+                <span class="doc-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"></use></svg></span>
+                <span class="doc-item__text"><strong>Certificate of Insurance</strong><small>Auto &amp; cargo coverage</small></span>
+                <span class="doc-item__status">Included</span>
+              </li>
+              <li class="doc-item">
+                <span class="doc-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-receipt"></use></svg></span>
+                <span class="doc-item__text"><strong>Notice of Assignment</strong><small>Factoring NOA, if applicable</small></span>
+                <span class="doc-item__status">Included</span>
+              </li>
+            </ul>
+
+            <form class="form form--compact setup-form" id="setupRequestForm" aria-label="Request carrier setup packet" novalidate>
+              <div class="form__grid">
+                <div class="field field--full">
+                  <label for="setupEmail">Broker email <span class="req" aria-hidden="true">*</span></label>
+                  <div class="input-wrap">
+                    <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+                    <input id="setupEmail" name="email" type="email" placeholder="you@brokerage.com" autocomplete="email" required>
+                  </div>
+                </div>
+                <div class="field field--full">
+                  <label for="setupCode">Access code <span class="label-optional">if issued</span></label>
+                  <div class="input-wrap">
+                    <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                    <input id="setupCode" name="accessCode" type="text" inputmode="numeric" maxlength="8" pattern="[0-9]*" title="Digits only" placeholder="6-digit code (optional)" autocomplete="one-time-code">
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn--cyan btn--full" id="setupSubmitBtn" type="submit">
+                <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>Request Secure Packet
+              </button>
+              <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg>No public PDFs. Dispatch verifies each request and replies with a private link.</p>
+            </form>
+
+            <div class="confirmation confirmation--inline" id="setupConfirmation" hidden tabindex="-1">
+              <span class="confirmation__icon confirmation__icon--sm" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <div class="confirmation__body">
+                <h4 id="setupConfirmTitle">Request received</h4>
+                <p id="setupConfirmText">Dispatch has your packet request and will email the private link for MC Authority, W-9, COI and NOA to <strong id="setupConfirmEmail">you@brokerage.com</strong>.</p>
+              </div>
+              <button class="btn btn--ghost btn--sm" id="setupResetBtn" type="button">Send another request</button>
+            </div>
+          </article>
+
+          <!-- Rate Confirmation uploader -->
+          <article class="tool-card upload-card" id="ratecon" aria-labelledby="ratecon-title" data-reveal>
+            <div class="tool-card__head">
+              <span class="tool-card__icon tool-card__icon--amber" aria-hidden="true"><svg class="icon"><use href="#i-file-text"></use></svg></span>
+              <span class="badge badge--amber">PDF only · 15 MB max</span>
+            </div>
+            <h3 id="ratecon-title">Rate Confirmation Uploader</h3>
+            <p class="tool-card__lead">Already booked a truck? Drop the signed RateCon here and it goes straight to dispatch's inbox.</p>
+
+            <form class="upload-form" id="rateConForm" aria-label="Upload Rate Confirmation" novalidate>
+              <div class="dropzone" id="rateConDropzone" role="button" tabindex="0" aria-controls="rateConInput" aria-label="Upload Rate Confirmation PDF. Drag and drop a PDF here, or press Enter to browse files.">
+                <span class="dropzone__icon" aria-hidden="true"><svg class="icon"><use href="#i-upload-cloud"></use></svg></span>
+                <strong class="dropzone__title">Drag &amp; drop your Rate Confirmation</strong>
+                <span class="dropzone__text">or <span class="dropzone__browse">browse files</span> from your computer</span>
+                <span class="dropzone__meta">PDF only · up to 15 MB</span>
+              </div>
+              <input type="file" id="rateConInput" name="rateCon" accept="application/pdf,.pdf" class="sr-only" tabindex="-1" aria-label="Rate Confirmation PDF file">
+              <p class="field-error" id="rateConError" role="alert" hidden></p>
+
+              <div class="file-preview" id="rateConPreview" hidden>
+                <span class="file-preview__icon" aria-hidden="true"><svg class="icon"><use href="#i-file-text"></use></svg></span>
+                <span class="file-preview__info">
+                  <strong id="rateConFileName">rate-confirmation.pdf</strong>
+                  <small id="rateConFileMeta">PDF document</small>
+                </span>
+                <button class="icon-btn" id="rateConRemove" type="button" aria-label="Remove selected file"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+              </div>
+
+              <div class="upload-progress" id="rateConProgress" hidden>
+                <div class="upload-progress__track"><div class="upload-progress__bar" id="rateConProgressBar"></div></div>
+                <span class="upload-progress__label" id="rateConProgressLabel">Uploading…</span>
+              </div>
+
+              <button class="btn btn--amber btn--full" id="rateConSubmit" type="submit" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>Send to Dispatch
+              </button>
+              <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>Prefer email? Send the PDF to <a href="mailto:fleetxdispatch6@gmail.com?subject=Rate%20Confirmation%20-%20Fleet%20X%20Dispatch%20LLC">fleetxdispatch6@gmail.com</a></p>
+            </form>
+
+            <div class="confirmation confirmation--upload" id="rateConConfirmation" hidden tabindex="-1">
+              <span class="confirmation__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <span class="eyebrow eyebrow--compact eyebrow--green" id="rateConConfirmEyebrow"><span class="eyebrow__dot"></span>Upload complete</span>
+              <h3 id="rateConConfirmTitle">Rate Confirmation received.</h3>
+              <p id="rateConConfirmText">Dispatch has your signed RateCon and will confirm receipt with the carrier within 15 minutes.</p>
+              <div class="file-preview file-preview--sent">
+                <span class="file-preview__icon" aria-hidden="true"><svg class="icon"><use href="#i-file-text"></use></svg></span>
+                <span class="file-preview__info">
+                  <strong id="rateConConfirmFile">rate-confirmation.pdf</strong>
+                  <small id="rateConConfirmMeta">Reference RC-0000</small>
+                </span>
+                <span class="badge badge--green" id="rateConConfirmBadge">Sent</span>
+              </div>
+              <div class="confirmation__footer">
+                <button class="btn btn--ghost btn--sm" id="rateConResetBtn" type="button">Upload another PDF</button>
+                <a class="text-link" href="tel:+15712061248">Questions? Call dispatch <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              </div>
+            </div>
+
+            <div class="upload-steps" aria-label="What happens after you upload">
+              <div class="upload-step"><span>1</span><p><strong>Upload</strong><small>Signed RateCon PDF</small></p></div>
+              <div class="upload-step"><span>2</span><p><strong>We review</strong><small>Within 15 minutes</small></p></div>
+              <div class="upload-step"><span>3</span><p><strong>Truck rolls</strong><small>Dispatch confirmed</small></p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--footer" href="index.html" aria-label="Fleet X Dispatch LLC home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="presentation">
+              <defs>
+                <linearGradient id="brandGradFooter" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#38BDF8"/>
+                  <stop offset=".55" stop-color="#0EA5E9"/>
+                  <stop offset="1" stop-color="#0284C7"/>
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="11" fill="url(#brandGradFooter)"/>
+              <path d="M9.5 25.5V14.5h7.6l2.6 3.4h10.8v7.6" fill="none" stroke="#081426" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="14.2" cy="28" r="2.9" fill="#081426"/>
+              <circle cx="26" cy="28" r="2.9" fill="#081426"/>
+              <circle cx="14.2" cy="28" r="1" fill="#FBBF24"/>
+              <circle cx="26" cy="28" r="1" fill="#FBBF24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Fleet X</span>
+            <span class="brand__tag">Dispatch LLC</span>
+          </span>
+        </a>
+        <p>Freight dispatch that keeps brokers covered and drivers moving.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <a href="broker.html">Broker Portal</a>
+        <a href="broker.html#capacity">Available Trucks</a>
+        <a href="broker.html#ratecon">RateCon Upload</a>
+        <a href="driver.html">Driver Portal</a>
+      </nav>
+
+      <div class="site-footer__contact">
+        <a href="tel:+15712061248"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>(571) 206-1248</a>
+        <a href="mailto:fleetxdispatch6@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>fleetxdispatch6@gmail.com</a>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>© <span data-year>2026</span> Fleet X Dispatch LLC. All rights reserved.</span>
+      <span>24/7 dispatch · Vetted carriers · 48 states</span>
+    </div>
+  </footer>
+</body>
+</html>

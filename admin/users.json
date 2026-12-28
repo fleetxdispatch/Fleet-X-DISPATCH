@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "username": "fleetxadmin",
+    "email": "admin@fleetxdispatch.com",
+    "password": "$2b$12$wHR26cBZpFt4wFFf.ENaauPL5eFmGS4IUeUURrrah5xe3YPHK47Lq",
+    "role": "admin",
+    "createdAt": "2026-12-27T20:06:44.777Z"
+  }
+]
