@@ -45,19 +45,12 @@ app.use('/api/', limiter);
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 
-// --- TEMPORARY ASSET DEBUG LOGGING (safe to remove after verifying) ---
-// Prints every asset request to the terminal so you can confirm which middleware handles it.
-app.use(function(req, res, next) {
-  if (/\.(css|js|mjs|map|svg|png|jpe?g|gif|webp|ico|woff2?|ttf|mp4)$/i.test(req.path) || req.path.indexOf('/assets/') === 0) {
-    console.log('[asset] ' + req.method + ' ' + req.path);
-  }
-  next();
-});
-
 // Serve static files (CSS, JS, images) from the website root directory FIRST.
 // MUST be BEFORE any API fallback / catch-all route so assets get their real MIME types.
+// Uses an absolute path (path.join(__dirname)) so it works both locally and inside the
+// Vercel serverless function bundle, where the project root is mounted at __dirname.
 // Uses default fallthrough:true so non-file routes (/api/*) continue to the API routes below.
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname)));
 
 // /assets/* : fallthrough:false -> a missing asset returns 404, NEVER index.html
 app.use('/assets', express.static(path.join(__dirname, 'assets'), { fallthrough: false }));
@@ -562,10 +555,19 @@ app.use(function(err, req, res, next) {
 loadUsers();
 loadTrucks();
 
-app.listen(PORT, function() {
-  console.log('=== Fleet X Dispatch Website Server Starting ===');
-  console.log('Server running at http://127.0.0.1:' + PORT);
-  console.log('=== Website:   http://127.0.0.1:' + PORT + ' ===');
-  console.log('=== API Docs:  http://127.0.0.1:' + PORT + '/api/trucks ===');
-  console.log('=================================================');
-});
+// Local development / traditional hosting: start the HTTP listener when this file is
+// run directly with `node server.js`. On Vercel (VERCEL=1, and required by the
+// runtime rather than run directly) we only export the Express app, which Vercel
+// invokes as a serverless function instead.
+if (require.main === module && !process.env.VERCEL) {
+  app.listen(PORT, function() {
+    console.log('=== Fleet X Dispatch Website Server Starting ===');
+    console.log('Server running at http://127.0.0.1:' + PORT);
+    console.log('=== Website:   http://127.0.0.1:' + PORT + ' ===');
+    console.log('=== API Docs:  http://127.0.0.1:' + PORT + '/api/trucks ===');
+    console.log('=================================================');
+  });
+}
+
+// Export the Express app for Vercel's serverless runtime (and for tests/tools).
+module.exports = app;
