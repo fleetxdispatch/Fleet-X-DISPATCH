@@ -322,12 +322,36 @@
   }
 
   /**
-   * Append a Forminit error detail to a friendly message when the backend
-   * explains the failure (for example the public-mode 5-second rate limit).
+   * Turn a failed API response into a readable string. Handles
+   * `{ error: "..." }`, `{ message: "..." }` and nested error objects such as
+   * Vercel's `{ error: { code, message } }`, so callers never surface
+   * "[object Object]".
+   */
+  function extractErrorMessage(data, response, fallback = 'Request failed') {
+    const payload = data && typeof data === 'object' ? data : {};
+    for (const candidate of [payload.error, payload.message]) {
+      if (typeof candidate === 'string' && candidate.trim()) return candidate.trim();
+      if (candidate && typeof candidate === 'object') {
+        if (typeof candidate.message === 'string' && candidate.message.trim()) return candidate.message.trim();
+        if (typeof candidate.error === 'string' && candidate.error.trim()) return candidate.error.trim();
+      }
+    }
+    const statusText = response && typeof response.statusText === 'string' ? response.statusText.trim() : '';
+    if (statusText) return statusText;
+    const status = response && response.status;
+    return status ? `${fallback} (HTTP ${status})` : fallback;
+  }
+
+  /**
+   * Append an error detail to a friendly message when the backend explains the
+   * failure (for example the public-mode 5-second rate limit).
    */
   function withErrorDetail(message, error) {
-    if (error && error.isForminitError && error.message) return `${message} (${error.message})`;
-    return message;
+    const detail = error && error.isForminitError && typeof error.message === 'string'
+      ? error.message.trim()
+      : '';
+    if (!detail || detail === '[object Object]') return message;
+    return `${message} (${detail})`;
   }
 
   /**
@@ -347,14 +371,15 @@
 
       let data = {};
       try {
-        data = await response.json();
+        const parsed = await response.json();
+        if (parsed && typeof parsed === 'object') data = parsed;
       } catch (_) {
-        /* Non-JSON response */
+        /* Non-JSON response — handled below via response.ok. */
       }
 
       if (!response.ok || data.success === false) {
-        const error = new Error(data.message || data.error || 'Email send failed');
-        error.isForminitError = Boolean(data.message || data.error);
+        const error = new Error(extractErrorMessage(data, response, 'Email send failed'));
+        error.isForminitError = true;
         throw error;
       }
 
@@ -390,14 +415,15 @@
 
     let data = {};
     try {
-      data = await response.json();
+      const parsed = await response.json();
+      if (parsed && typeof parsed === 'object') data = parsed;
     } catch (_) {
       /* Non-JSON response — handled below via response.ok. */
     }
 
     if (!response.ok || data.success === false) {
-      const error = new Error(data.message || data.error || `${key} request failed (${response.status})`);
-      error.isForminitError = Boolean(data.message || data.error);
+      const error = new Error(extractErrorMessage(data, response, `${key} request failed`));
+      error.isForminitError = true;
       throw error;
     }
 
@@ -458,8 +484,10 @@
           return;
         }
 
-        const error = new Error(data.message || data.error || `${key} upload failed (${xhr.status})`);
-        error.isForminitError = Boolean(data.message || data.error);
+        const error = new Error(
+          extractErrorMessage(data, { status: xhr.status, statusText: xhr.statusText }, `${key} upload failed`)
+        );
+        error.isForminitError = true;
         reject(error);
       });
       xhr.addEventListener('error', () => reject(new Error(`${key} upload network error`)));
